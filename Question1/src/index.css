@@ -1,0 +1,404 @@
+@import "tailwindcss";
+
+@theme {
+  --sidebar-width: 92px;
+  --color-brand: #465fff;
+  --color-brand-dark: #3641f5;
+  --color-brand-light: #ecf3ff;
+  --color-surface: #ffffff;
+  --color-canvas: #f4f7fb;
+  --color-border: #e8ecf3;
+  --color-text: #101828;
+  --color-muted: #667085;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background-color: var(--color-canvas);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d0d5dd;
+  border-radius: 99px;
+}
+
+.page-content {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* ─── Cards ─── */
+.dashboard-card {
+  border-radius: 1.25rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.chart-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.recharts-responsive-container {
+  width: 100% !important;
+}
+
+.recharts-wrapper,
+.recharts-surface {
+  max-width: 100%;
+}
+
+.table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ─── Typography ─── */
+.page-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  line-height: 1.25;
+}
+
+.page-subtitle {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+
+.breadcrumb {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-brand);
+}
+
+.card-title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+}
+
+.card-subtitle {
+  margin-top: 0.125rem;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+
+/* ─── KPI cards ─── */
+.kpi-card {
+  padding: 1.25rem 1.375rem;
+}
+
+.kpi-label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+.kpi-value {
+  margin-top: 0.5rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+  line-height: 1;
+}
+
+.kpi-change {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.kpi-change--up {
+  color: #12b76a;
+}
+
+.kpi-change--down {
+  color: #f04438;
+}
+
+/* ─── Stat icon (soft circle style) ─── */
+.stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border-radius: 0.875rem;
+  background: var(--icon-bg, var(--color-brand-light));
+  color: var(--icon-color, var(--color-brand));
+}
+
+/* ─── Tables ─── */
+.data-table {
+  width: 100%;
+  font-size: 0.875rem;
+  border-collapse: collapse;
+}
+
+.data-table thead th {
+  padding: 0.75rem 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.data-table tbody td {
+  padding: 0.875rem 0;
+  color: #344054;
+  border-bottom: 1px solid #f2f4f7;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tbody tr:hover td {
+  background: #fafbfc;
+}
+
+.data-table--padded thead th,
+.data-table--padded tbody td {
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+/* ─── Badges ─── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.2rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+}
+
+.badge--success {
+  background: #ecfdf3;
+  color: #027a48;
+}
+
+.badge--warning {
+  background: #fffaeb;
+  color: #b54708;
+}
+
+.badge--danger {
+  background: #fef3f2;
+  color: #b42318;
+}
+
+.badge--info {
+  background: #eff8ff;
+  color: #175cd3;
+}
+
+.badge--neutral {
+  background: #f2f4f7;
+  color: #344054;
+}
+
+.badge--purple {
+  background: #f4f3ff;
+  color: #5925dc;
+}
+
+/* ─── Buttons ─── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border-radius: 0.625rem;
+  background: var(--color-brand);
+  padding: 0.5625rem 1.125rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-brand-dark);
+}
+
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border-radius: 0.625rem;
+  border: 1px solid var(--color-border);
+  background: white;
+  padding: 0.5625rem 1.125rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #344054;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-secondary:hover {
+  background: #f9fafb;
+  border-color: #d0d5dd;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.5rem;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-brand);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-ghost:hover {
+  background: var(--color-brand-light);
+}
+
+/* ─── Form inputs ─── */
+.form-input {
+  width: 100%;
+  border-radius: 0.625rem;
+  border: 1px solid var(--color-border);
+  background: white;
+  padding: 0.5625rem 0.875rem;
+  font-size: 0.875rem;
+  color: var(--color-text);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-input::placeholder {
+  color: #98a2b3;
+}
+
+.form-input:focus {
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px rgba(70, 95, 255, 0.12);
+}
+
+/* ─── Pill tabs ─── */
+.pill-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  border-radius: 0.625rem;
+  border: 1px solid var(--color-border);
+  background: #f9fafb;
+  padding: 0.25rem;
+}
+
+.pill-tab {
+  border-radius: 0.4375rem;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.pill-tab:hover {
+  color: var(--color-text);
+}
+
+.pill-tab--active {
+  background: white;
+  color: var(--color-text);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+  font-weight: 600;
+}
+
+.pill-tab--brand.pill-tab--active {
+  background: var(--color-brand);
+  color: white;
+  box-shadow: none;
+}
+
+/* ─── Alert banner ─── */
+.alert-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid #b2ddff;
+  background: #f0f9ff;
+  padding: 0.875rem 1rem;
+}
+
+.alert-banner p {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #026aa2;
+}
+
+/* ─── Progress bar ─── */
+.progress-track {
+  height: 0.375rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: #f2f4f7;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--color-brand);
+}
+
+/* ─── Divider ─── */
+.card-divider {
+  border-top: 1px solid var(--color-border);
+}
